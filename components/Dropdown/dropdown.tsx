@@ -1,4 +1,7 @@
 import React, { useState, useRef, useEffect, SetStateAction, JSX } from 'react';
+import Arrows from '../illustration/arrows';
+import { ConferenceStatus } from '../../types/types';
+import { getEventStatus } from '../../utils/status';
 
 interface IDropdown<T> {
   selectedItem: T | null;
@@ -14,8 +17,8 @@ function Dropdown<T>({
   items,
   onSelect,
   getDisplayValue,
-  placeholder = "Select an option",
-  className = "",
+  placeholder = 'Select an option',
+  className = '',
 }: IDropdown<T>): JSX.Element {
   const [show, setShow] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -44,30 +47,21 @@ function Dropdown<T>({
   const displayValue = getDisplayValue(selectedItem) || placeholder;
 
   return (
-    <div className={`relative inline-block w-full ${className}`} ref={dropdownRef}>
+    <div
+      className={`relative inline-block w-full ${className}`}
+      ref={dropdownRef}
+    >
       <div className="w-full">
         <button
           type="button"
-          className={`flex justify-between text-white p-4 w-full gap-x-1.5 shadow-sm card-bg hover:bg-gray-50 gradient-bg no-border rounded-md cursor-pointer`}
+          className={`flex justify-between text-white p-4 w-full gap-x-1.5 shadow-sm card-bg hover:bg-gray-50 gradient-bg border-none rounded-md cursor-pointer`}
           id="menu-button"
           aria-expanded={show}
           aria-haspopup="true"
           onClick={() => setShow(!show)}
         >
           <div>{displayValue}</div>
-          <svg
-            className={`-mr-1 h-5 w-5 text-gray-400 transition-transform ${show ? 'rotate-180' : ''
-              }`}
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              fillRule="evenodd"
-              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-              clipRule="evenodd"
-            />
-          </svg>
+          <Arrows direction="down" className="w-5 h-5" />
         </button>
       </div>
 
@@ -83,11 +77,16 @@ function Dropdown<T>({
             {items &&
               items.map((item, i) => {
                 const displayText = getDisplayValue(item);
+                const isEnded =
+                  item && typeof item === 'object' && 'date' in item && typeof (item as any).date === 'string'
+                    ? getEventStatus((item as any).date) === ConferenceStatus.ENDED
+                    : false;
+
                 return (
                   <div
                     key={i}
                     onClick={() => handleItemSelect(item)}
-                    className={`block p-4 text-md text-white cursor-pointer hover:bg-black/10`}
+                    className={`block p-4 text-md text-white cursor-pointer hover:bg-black/10 ${isEnded ? 'opacity-50' : ''}`}
                     role="menuitem"
                     tabIndex={-1}
                     id={`menu-item-${i}`}

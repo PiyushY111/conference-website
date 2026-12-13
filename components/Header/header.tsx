@@ -3,54 +3,59 @@ import Heading from '../Typography/heading';
 import Paragraph from '../Typography/paragraph';
 import Button from '../Buttons/button';
 import ReactSlider from '../Slider/slider';
-import cities from '../../config/city-lists.json';
-import Venue from '../Venue/venue';
+import VenueCard from '../Cards/VenueCard/VenueCard';
 import Announcement from '../announcement';
 import Link from 'next/link';
+import { cities } from '../../config/conference-data';
+import SubmitTalkDropdown from './SubmitTalkDropdown';
 
 function Header(): JSX.Element {
+
   return (
     <div className="relative">
       <div className="container w-full flex items-center justify-center">
         <div className="">
           <div className="flex justify-center w-full mt-32">
             <div className="flex flex-col justify-center items-center w-full">
-              <div className="my-10">
+              {/* <div className="my-10">
                 <Announcement />
-              </div>
+              </div> */}
               <div
                 className="sm:w-full text-center"
                 data-test="landing-heading"
               >
                 <Heading
-                  className="leading-normal sm:leading-38px tracking-[-3px] sm:tracking-[-0.02em] font-extrabold text-gradient"
+                  className="leading-normal sm:leading-38px tracking-tighter sm:tracking-tight font-extrabold text-gradient px-2 pb-2"
                   level="h1"
                   typeStyle="heading-lg"
                 >
-                  AsyncAPI Conference 2026
+                  AsyncAPI Conference {new Date().getFullYear()}
                 </Heading>
               </div>
-              <div className="w-[624px] sm:w-full text-center">
-                <Paragraph className="mt-[16px]" textColor="text-gray-200">
+              <div className="w-content-xs sm:w-full text-center">
+                <Paragraph className="mt-4" textColor="text-gray-200">
                   Join us for the AsyncAPI Conference, bringing the latest in
                   AsyncAPI technology to locations worldwide!
                 </Paragraph>
               </div>
-              <div className="mt-[54px] relative flex items-center justify-center">
-                <Link href="#tickets">
-                  <Button type="button" className="w-[250px]">
-                    Register Now
-                  </Button>
+              <div className="mt-14 relative flex items-center justify-center gap-4 flex-wrap">
+                <Link href="/register/2026">
+                  <Button
+                    type="button"
+                    className="w-64"
+                    text="Register Now"
+                  />
                 </Link>
+                <SubmitTalkDropdown />
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="mt-24">
+      <div className="mt-24 overflow-hidden">
         <ReactSlider>
           {cities.map((city) => {
-            return <Venue key={city.name} city={city} />;
+            return <VenueCard key={city.name} city={city} />;
           })}
         </ReactSlider>
       </div>

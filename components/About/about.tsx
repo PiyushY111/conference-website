@@ -3,7 +3,7 @@ import React, { JSX } from 'react';
 import Heading from '../Typography/heading';
 import Paragraph from '../Typography/paragraph';
 import Button from '../Buttons/button';
-import Image from 'next/image';
+import Download from '../illustration/download';
 
 function About(): JSX.Element {
   return (
@@ -11,9 +11,9 @@ function About(): JSX.Element {
       className="p-24 lg:pt-8 container flex items-center justify-center w-full"
       data-test="about-section"
     >
-      <div className="w-[1120px] lg:w-full flex lg:flex-col-reverse items-center justify-between">
-        <div className="lg:mt-16 bg-[url('/img/about.jpeg')]  bg-center bg-cover w-[450px] h-[550px] sm:w-[100%] sm:h-[500px] rounded-[30px]"></div>
-        <div className="w-[600px] ml-10 lg:ml-0 lg:w-full lg:text-center">
+      <div className="w-content-lg lg:w-full flex lg:flex-col-reverse items-center justify-between">
+        <div className="lg:mt-16 bg-about  bg-center bg-cover w-112 h-138 sm:w-full sm:h-125 rounded-3xl"></div>
+        <div className="w-content-xs ml-10 lg:ml-0 lg:w-full lg:text-center">
           <div className="flex items-center lg:justify-center">
             <div className="text-lg sm:text-sm text-white font-semi-bold border-b-2 border-blue-400 mb-1">
               About The Event
@@ -51,27 +51,25 @@ function About(): JSX.Element {
               target="_blank"
               rel="noreferrer"
             >
-              <Button type="button" className="w-[200px]">
-                Become a sponsor now
-              </Button>
+              <Button
+                type="button"
+                className="w-50"
+                text="Become a sponsor now"
+              />
             </a>
             <a
               className="flex justify-center "
-              href="/pdf/conf-2025.pdf"
+              href="/pdf/conf-2026.pdf"
               download={`conf ${new Date().getFullYear()}.pdf`}
             >
-              <Button type="button" overlay={true} className="w-[240px] border">
-                <div className="flex gap-2 justify-center items-center">
-                  <Image
-                    src="/img/Download_icon.png"
-                    height={20}
-                    width={20}
-                    alt="Download-icon"
-                    objectFit="contain"
-                  />
-                  <div>Sponsorship prospectus</div>
-                </div>
-              </Button>
+              <Button
+                type="button"
+                outline={true}
+                className="w-60 border"
+                text="Sponsorship prospectus"
+                icon={<Download />}
+                iconPosition="left"
+              />
             </a>
           </div>
         </div>

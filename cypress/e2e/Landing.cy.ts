@@ -1,6 +1,5 @@
 import path from 'path';
-import speakers from '../../config/speakers.json';
-import cities from '../../config/city-lists.json';
+import { cities, speakers } from '../../config/conference-data';
 
 describe('Landing Page Tests', () => {
   beforeEach(() => {
@@ -57,7 +56,6 @@ describe('Landing Page Tests', () => {
   });
 
   it('Subscribe Button is functional', () => {
-
     cy.getTestData('subscribe-button')
       .should('have.attr', 'href')
       .and('match', /https:\/\/www\.asyncapi\.com\/.*newsletter/);
